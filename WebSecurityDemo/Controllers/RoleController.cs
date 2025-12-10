@@ -49,7 +49,8 @@ namespace WebSecurityDemo.Controllers
             return View(roleVM);
         }
 
-        [HttpGet]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult Delete(string roleName)
         {
             if (string.IsNullOrWhiteSpace(roleName))

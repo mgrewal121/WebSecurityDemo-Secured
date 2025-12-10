@@ -38,6 +38,8 @@ namespace WebSecurityDemo.Controllers
         }
 
         // Delete role from user
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(string userName, string roleName)
         {
             if (string.IsNullOrEmpty(userName) || string.IsNullOrEmpty(roleName))

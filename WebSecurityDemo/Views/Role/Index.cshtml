@@ -16,12 +16,18 @@
                                     @item.RoleName
                                 </td>
                                 <td class="text-end pe-3">
-                                    @Html.ActionLink(
-                                        "Delete",
-                                        "Delete",
-                                        new { roleName = item.RoleName },
-                                        new { @class = "btn btn-sm btn-outline-danger px-3" })
+                                    <form asp-action="Delete"
+                                          asp-route-roleName="@item.RoleName"
+                                          method="post"
+                                          class="d-inline">
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit" class="btn btn-sm btn-outline-danger px-3">
+                                            Delete
+                                        </button>
+                                    </form>
                                 </td>
+
                             </tr>
                         }
                     </tbody>

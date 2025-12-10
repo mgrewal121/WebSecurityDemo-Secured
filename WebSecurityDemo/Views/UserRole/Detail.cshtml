@@ -38,13 +38,20 @@
                             <tr>
                                 <td>@item.RoleName</td>
                                 <td class="text-end">
-                                    @Html.ActionLink(
-                                    "Delete",
-                                    "Delete",
-                                    "UserRole",
-                                    new { userName = ViewBag.UserName, roleName = item.RoleName },
-                                    new { @class = "btn btn-sm btn-outline-danger px-3" })
+                                    <form asp-controller="UserRole"
+                                          asp-action="Delete"
+                                          asp-route-userName="@ViewBag.UserName"
+                                          asp-route-roleName="@item.RoleName"
+                                          method="post"
+                                          class="d-inline">
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit" class="btn btn-sm btn-outline-danger px-3">
+                                            Delete
+                                        </button>
+                                    </form>
                                 </td>
+
                             </tr>
                         }
                     </tbody>
